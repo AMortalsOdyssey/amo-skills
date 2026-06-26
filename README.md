@@ -21,7 +21,7 @@
 
 这里是 AMO 账号维护的 AI Skill 集合。每个 Skill 都是在真实工作流里沉淀出来的结构化指令集，面向写作、Obsidian、Share Pages、团队 Wiki、公众号文章归档和信息流自动化等场景。
 
-这个仓库本身是索引和工作区：`skills/` 里的每个 Skill 都以 Git submodule 挂载，实际实现保留在各自独立仓库里。`humanize-content` 下面还挂了一个文字 / 文案类外部类型：`khazix-writer`，用于参考个人风格写作 Skill 的组织方式。
+这个仓库本身是索引和工作区：`skills/` 里的每个 Skill 都以 Git submodule 挂载，实际实现保留在各自独立仓库里。`humanize-content` 下面的 `vendor/copywriting/` 还挂了一个第三方文字 / 文案类参考：`khazix-writer`，用于参考个人风格写作 Skill 的组织方式。
 
 ---
 
@@ -60,10 +60,10 @@ git clone --recurse-submodules https://github.com/AMortalsOdyssey/amo-skills.git
 git submodule update --init --recursive
 ```
 
-`khazix-writer` 是 `humanize-content` 下面的嵌套 submodule。完整拉取后，它位于：
+`khazix-writer` 是 `humanize-content` 下面的第三方 vendor submodule。完整拉取后，它位于：
 
 ```text
-skills/humanize-content/types/khazix-skills/khazix-writer
+skills/humanize-content/vendor/copywriting/khazix-skills/khazix-writer
 ```
 
 ---
@@ -91,7 +91,7 @@ skills/humanize-content/types/khazix-skills/khazix-writer
 [![Writing](https://img.shields.io/badge/Writing-khazix--writer-EC4899?style=flat-square)](https://github.com/KKKKhazix/khazix-skills/tree/main/khazix-writer)
 [![Submodule](https://img.shields.io/badge/Submodule-khazix--skills-8B5CF6?style=flat-square)](https://github.com/KKKKhazix/khazix-skills)
 
-`khazix-writer` 是挂在 `humanize-content` 下的一种文字 / 文案类外部类型。它来自 [KKKKhazix/khazix-skills](https://github.com/KKKKhazix/khazix-skills)，实际写作 Skill 在 `khazix-writer/SKILL.md`，适合参考“个人公众号长文风格如何被封装成 Skill”。
+`khazix-writer` 是挂在 `humanize-content/vendor/copywriting/` 下的第三方文字 / 文案类参考。它来自 [KKKKhazix/khazix-skills](https://github.com/KKKKhazix/khazix-skills)，实际写作 Skill 在 `khazix-writer/SKILL.md`，适合参考“个人公众号长文风格如何被封装成 Skill”。
 
 **适合**
 

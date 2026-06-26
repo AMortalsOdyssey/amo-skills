@@ -21,7 +21,7 @@
 
 AMO Skills is a collection of structured agent instructions maintained under the AMortalsOdyssey account. The collection covers writing, Obsidian workflows, Share Pages publishing, Git-backed team wikis, WeChat article archiving, and feed delivery automation.
 
-This repository is an index and workspace. Every top-level skill under `skills/` is mounted as a Git submodule, while implementation work stays in each child repository. `humanize-content` also carries a nested content-writing type, `khazix-writer`, as a reference module for personal-voice long-form writing.
+This repository is an index and workspace. Every top-level skill under `skills/` is mounted as a Git submodule, while implementation work stays in each child repository. `humanize-content/vendor/copywriting/` also carries a third-party writing reference, `khazix-writer`, for personal-voice long-form writing.
 
 ---
 
@@ -60,10 +60,10 @@ If you already cloned it without submodules:
 git submodule update --init --recursive
 ```
 
-The `khazix-writer` reference type is a nested submodule under `humanize-content`:
+The `khazix-writer` reference is a third-party vendor submodule under `humanize-content`:
 
 ```text
-skills/humanize-content/types/khazix-skills/khazix-writer
+skills/humanize-content/vendor/copywriting/khazix-skills/khazix-writer
 ```
 
 ---
@@ -91,7 +91,7 @@ This skill rewrites or critiques Chinese and bilingual content across articles, 
 [![Writing](https://img.shields.io/badge/Writing-khazix--writer-EC4899?style=flat-square)](https://github.com/KKKKhazix/khazix-skills/tree/main/khazix-writer)
 [![Submodule](https://img.shields.io/badge/Submodule-khazix--skills-8B5CF6?style=flat-square)](https://github.com/KKKKhazix/khazix-skills)
 
-`khazix-writer` is mounted under `humanize-content` as a writing and copywriting reference type. It comes from [KKKKhazix/khazix-skills](https://github.com/KKKKhazix/khazix-skills), with the actual writing skill under `khazix-writer/SKILL.md`. It is useful as an example of packaging a personal WeChat long-form writing voice into a Skill.
+`khazix-writer` is mounted under `humanize-content/vendor/copywriting/` as a third-party writing and copywriting reference. It comes from [KKKKhazix/khazix-skills](https://github.com/KKKKhazix/khazix-skills), with the actual writing skill under `khazix-writer/SKILL.md`. It is useful as an example of packaging a personal WeChat long-form writing voice into a Skill.
 
 **Good for**
 
