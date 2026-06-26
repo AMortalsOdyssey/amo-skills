@@ -1,0 +1,21 @@
+[submodule "skills/humanize-content"]
+	path = skills/humanize-content
+	url = https://github.com/AMortalsOdyssey/humanize-content-skill.git
+[submodule "skills/conversation-recap-to-obsidian"]
+	path = skills/conversation-recap-to-obsidian
+	url = https://github.com/AMortalsOdyssey/conversation-recap-to-obsidian.git
+[submodule "skills/share-pages-publisher"]
+	path = skills/share-pages-publisher
+	url = https://github.com/AMortalsOdyssey/share-pages-publisher-skill.git
+[submodule "skills/team-wiki"]
+	path = skills/team-wiki
+	url = https://github.com/AMortalsOdyssey/team-wiki-skill.git
+[submodule "skills/wechat-article-to-obsidian"]
+	path = skills/wechat-article-to-obsidian
+	url = https://github.com/AMortalsOdyssey/wechat-article-to-obsidian.git
+[submodule "skills/follow-builders-sidecar"]
+	path = skills/follow-builders-sidecar
+	url = https://github.com/AMortalsOdyssey/follow-builders-sidecar.git
+[submodule "packages/mail-invoice-archiver"]
+	path = packages/mail-invoice-archiver
+	url = https://github.com/AMortalsOdyssey/mail-invoice-archiver.git
