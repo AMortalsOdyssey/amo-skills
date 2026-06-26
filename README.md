@@ -8,7 +8,7 @@
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
 [![Skills](https://img.shields.io/badge/Skills-6-10B981?style=for-the-badge)](#-skills)
-[![Content Types](https://img.shields.io/badge/Content_Types-1-EC4899?style=for-the-badge)](#-content-types)
+[![Rules](https://img.shields.io/badge/Rules-Copywriting%20%2F%20Video%20%2F%20Image-EC4899?style=for-the-badge)](#-humanize-content内容去-ai-味)
 [![Packages](https://img.shields.io/badge/Packages-1-F59E0B?style=for-the-badge)](#-packages)
 [![AgentSkills](https://img.shields.io/badge/AgentSkills-Standard-8B5CF6?style=for-the-badge)](https://agentskills.io)
 
@@ -19,9 +19,9 @@
 
 </div>
 
-这里是 AMO 账号维护的 AI Skill 集合。每个 Skill 都是在真实工作流里沉淀出来的结构化指令集，面向写作、Obsidian、Share Pages、团队 Wiki、公众号文章归档和信息流自动化等场景。
+这里是 AMO 账号维护的 AI Skill 集合。每个 Skill 都是在真实工作流里沉淀出来的结构化指令集，面向内容规则、Obsidian、Share Pages、团队 Wiki、公众号文章归档和信息流自动化等场景。
 
-这个仓库本身是索引和工作区：`skills/` 里的每个 Skill 都以 Git submodule 挂载，实际实现保留在各自独立仓库里。`humanize-content` 下面的 `vendor/copywriting/` 还挂了一个第三方文字 / 文案类参考：`khazix-writer`，用于参考个人风格写作 Skill 的组织方式。
+这个仓库本身是索引和工作区：`skills/` 里的每个 Skill 都以 Git submodule 挂载，实际实现保留在各自独立仓库里。`humanize-content` 是一个去 AI 味规则库，规则按文案类、视频类、图片类组织。
 
 ---
 
@@ -60,12 +60,6 @@ git clone --recurse-submodules https://github.com/AMortalsOdyssey/amo-skills.git
 git submodule update --init --recursive
 ```
 
-`khazix-writer` 是 `humanize-content` 下面的第三方 vendor submodule。完整拉取后，它位于：
-
-```text
-skills/humanize-content/vendor/copywriting/khazix-skills/khazix-writer
-```
-
 ---
 
 ## ✨ Skills
@@ -81,17 +75,14 @@ skills/humanize-content/vendor/copywriting/khazix-skills/khazix-writer
 
 > *"不要只把话写顺。要让它像一个真的人，在一个真的处境里说出来。"*
 
-这个 Skill 用来处理中文或双语内容：文章、教程、产品文案、小红书笔记、视频脚本、图片提示词、海报概念都可以。它会先判断内容媒介，再按对应规则补足真实场景、具体证据、角色视角和可验证细节。
+这个 Skill 是去 AI 味规则库，用来处理中文或双语内容：文章、教程、产品文案、小红书笔记、视频脚本、图片提示词、海报概念都可以。它会先判断内容类别，再按对应规则补足真实场景、具体证据、角色视角和可验证细节。
 
-**内容类型**
+**规则分类**
 
-<a id="-content-types"></a>
-
-[![AMO Humanize](https://img.shields.io/badge/AMO-Humanize_Content-10B981?style=flat-square)](https://github.com/AMortalsOdyssey/humanize-content-skill/blob/main/SKILL.md)
-[![Writing](https://img.shields.io/badge/Writing-khazix--writer-EC4899?style=flat-square)](https://github.com/KKKKhazix/khazix-skills/tree/main/khazix-writer)
-[![Submodule](https://img.shields.io/badge/Submodule-khazix--skills-8B5CF6?style=flat-square)](https://github.com/KKKKhazix/khazix-skills)
-
-`khazix-writer` 是挂在 `humanize-content/vendor/copywriting/` 下的第三方文字 / 文案类参考。它来自 [KKKKhazix/khazix-skills](https://github.com/KKKKhazix/khazix-skills)，实际写作 Skill 在 `khazix-writer/SKILL.md`，适合参考“个人公众号长文风格如何被封装成 Skill”。
+- 文案类：`rules/copywriting/blog-of-Anthropic/`，内置本次沉淀的 Anthropic Blog 风格规则和示例。
+- 文案类外部引用：[`khazix-writer`](https://github.com/KKKKhazix/khazix-skills/tree/main/khazix-writer)，只作为另一种文案规则链接，不 vendoring 到仓库。
+- 视频类：`rules/video/general/`。
+- 图片类：`rules/image/general/`。
 
 **适合**
 
@@ -108,7 +99,7 @@ skills/humanize-content/vendor/copywriting/khazix-skills/khazix-writer
 这段小红书文案太空了，帮我改实一点
 ```
 
-→ [SKILL.md](https://github.com/AMortalsOdyssey/humanize-content-skill/blob/main/SKILL.md) · [khazix-writer/SKILL.md](https://github.com/KKKKhazix/khazix-skills/blob/main/khazix-writer/SKILL.md)
+→ [SKILL.md](https://github.com/AMortalsOdyssey/humanize-content-skill/blob/main/SKILL.md)
 
 </td></tr>
 </table>
@@ -326,11 +317,7 @@ git submodule add https://github.com/AMortalsOdyssey/<repo>.git skills/<skill-na
 git commit -m "Add <skill-name> skill submodule"
 ```
 
-在 `humanize-content` 下面新增文字 / 文案类外部类型：
-
-```bash
-git -C skills/humanize-content submodule add https://github.com/<owner>/<repo>.git types/<type-name>
-```
+在 `humanize-content` 里新增外部规则引用时，不要 vendoring 或 submodule 第三方仓库；只在对应规则类别下新增一个 `reference.md`，写清楚来源链接、适用场景和使用边界。
 
 ---
 

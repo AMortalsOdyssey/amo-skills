@@ -8,7 +8,7 @@
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
 [![Skills](https://img.shields.io/badge/Skills-6-10B981?style=for-the-badge)](#-skills)
-[![Content Types](https://img.shields.io/badge/Content_Types-1-EC4899?style=for-the-badge)](#-content-types)
+[![Rules](https://img.shields.io/badge/Rules-Copywriting%20%2F%20Video%20%2F%20Image-EC4899?style=for-the-badge)](#-humanize-content)
 [![Packages](https://img.shields.io/badge/Packages-1-F59E0B?style=for-the-badge)](#-packages)
 [![AgentSkills](https://img.shields.io/badge/AgentSkills-Standard-8B5CF6?style=for-the-badge)](https://agentskills.io)
 
@@ -19,9 +19,9 @@
 
 </div>
 
-AMO Skills is a collection of structured agent instructions maintained under the AMortalsOdyssey account. The collection covers writing, Obsidian workflows, Share Pages publishing, Git-backed team wikis, WeChat article archiving, and feed delivery automation.
+AMO Skills is a collection of structured agent instructions maintained under the AMortalsOdyssey account. The collection covers content rules, Obsidian workflows, Share Pages publishing, Git-backed team wikis, WeChat article archiving, and feed delivery automation.
 
-This repository is an index and workspace. Every top-level skill under `skills/` is mounted as a Git submodule, while implementation work stays in each child repository. `humanize-content/vendor/copywriting/` also carries a third-party writing reference, `khazix-writer`, for personal-voice long-form writing.
+This repository is an index and workspace. Every top-level skill under `skills/` is mounted as a Git submodule, while implementation work stays in each child repository. `humanize-content` is a low-AI-smell content rule library organized into copywriting, video, and image rules.
 
 ---
 
@@ -60,12 +60,6 @@ If you already cloned it without submodules:
 git submodule update --init --recursive
 ```
 
-The `khazix-writer` reference is a third-party vendor submodule under `humanize-content`:
-
-```text
-skills/humanize-content/vendor/copywriting/khazix-skills/khazix-writer
-```
-
 ---
 
 ## ✨ Skills
@@ -81,17 +75,14 @@ skills/humanize-content/vendor/copywriting/khazix-skills/khazix-writer
 
 > *"Do not just make the words smooth. Make them sound like a real person speaking from a real situation."*
 
-This skill rewrites or critiques Chinese and bilingual content across articles, tutorials, product copy, Xiaohongshu notes, video scripts, image prompts, and poster concepts. It identifies the medium first, then adds concrete situations, evidence, role perspective, and verifiable detail.
+This skill is a low-AI-smell content rule library for Chinese and bilingual articles, tutorials, product copy, Xiaohongshu notes, video scripts, image prompts, and poster concepts. It identifies the content category first, then adds concrete situations, evidence, role perspective, and verifiable detail.
 
-**Content Types**
+**Rule Categories**
 
-<a id="-content-types"></a>
-
-[![AMO Humanize](https://img.shields.io/badge/AMO-Humanize_Content-10B981?style=flat-square)](https://github.com/AMortalsOdyssey/humanize-content-skill/blob/main/SKILL.md)
-[![Writing](https://img.shields.io/badge/Writing-khazix--writer-EC4899?style=flat-square)](https://github.com/KKKKhazix/khazix-skills/tree/main/khazix-writer)
-[![Submodule](https://img.shields.io/badge/Submodule-khazix--skills-8B5CF6?style=flat-square)](https://github.com/KKKKhazix/khazix-skills)
-
-`khazix-writer` is mounted under `humanize-content/vendor/copywriting/` as a third-party writing and copywriting reference. It comes from [KKKKhazix/khazix-skills](https://github.com/KKKKhazix/khazix-skills), with the actual writing skill under `khazix-writer/SKILL.md`. It is useful as an example of packaging a personal WeChat long-form writing voice into a Skill.
+- Copywriting: `rules/copywriting/blog-of-Anthropic/`, the built-in Anthropic Blog-inspired rule and example from this session.
+- External copywriting reference: [`khazix-writer`](https://github.com/KKKKhazix/khazix-skills/tree/main/khazix-writer), linked as another copywriting rule, not vendored into this repository.
+- Video: `rules/video/general/`.
+- Image: `rules/image/general/`.
 
 **Good for**
 
@@ -108,7 +99,7 @@ Rewrite this using the blog-of-anthropic style rule
 This Xiaohongshu draft feels too vague; make it more concrete
 ```
 
-→ [SKILL.md](https://github.com/AMortalsOdyssey/humanize-content-skill/blob/main/SKILL.md) · [khazix-writer/SKILL.md](https://github.com/KKKKhazix/khazix-skills/blob/main/khazix-writer/SKILL.md)
+→ [SKILL.md](https://github.com/AMortalsOdyssey/humanize-content-skill/blob/main/SKILL.md)
 
 </td></tr>
 </table>
@@ -314,11 +305,7 @@ git submodule add https://github.com/AMortalsOdyssey/<repo>.git skills/<skill-na
 git commit -m "Add <skill-name> skill submodule"
 ```
 
-Add a writing or copywriting reference type under `humanize-content`:
-
-```bash
-git -C skills/humanize-content submodule add https://github.com/<owner>/<repo>.git types/<type-name>
-```
+When adding an external rule reference under `humanize-content`, do not vendor or submodule the third-party repository. Add a small `reference.md` under the relevant rule category with the source link, use cases, and boundaries.
 
 ---
 
