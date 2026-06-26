@@ -79,7 +79,7 @@ git submodule update --init --recursive
 
 **规则分类**
 
-- 文案类：`rules/copywriting/blog-of-Anthropic/`，内置本次沉淀的 Anthropic Blog 风格规则和示例。
+- 文案类：`rules/copywriting/anthropic-like/`，内置本次沉淀的 Anthropic-like 风格规则和示例。
 - 文案类外部引用：[`khazix-writer`](https://github.com/KKKKhazix/khazix-skills/tree/main/khazix-writer)，只作为另一种文案规则链接，不 vendoring 到仓库。
 - 视频类：`rules/video/general/`。
 - 图片类：`rules/image/general/`。
@@ -95,7 +95,7 @@ git submodule update --init --recursive
 ```text
 把这段话去 AI 味
 让这篇文章更像真人写的
-按 blog-of-anthropic 的风格改一下
+按 anthropic-like 的风格改一下
 这段小红书文案太空了，帮我改实一点
 ```
 

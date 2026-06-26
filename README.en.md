@@ -79,7 +79,7 @@ This skill is a low-AI-smell content rule library for Chinese and bilingual arti
 
 **Rule Categories**
 
-- Copywriting: `rules/copywriting/blog-of-Anthropic/`, the built-in Anthropic Blog-inspired rule and example from this session.
+- Copywriting: `rules/copywriting/anthropic-like/`, the built-in Anthropic-like rule and example from this session.
 - External copywriting reference: [`khazix-writer`](https://github.com/KKKKhazix/khazix-skills/tree/main/khazix-writer), linked as another copywriting rule, not vendored into this repository.
 - Video: `rules/video/general/`.
 - Image: `rules/image/general/`.
@@ -95,7 +95,7 @@ This skill is a low-AI-smell content rule library for Chinese and bilingual arti
 ```text
 Make this sound less AI-generated
 Humanize this article
-Rewrite this using the blog-of-anthropic style rule
+Rewrite this using the anthropic-like style rule
 This Xiaohongshu draft feels too vague; make it more concrete
 ```
 
